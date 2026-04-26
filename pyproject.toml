@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liveness-detect"
+version = "0.1.0"
+description = "Face anti-spoofing & liveness detection — HOG + LBP + sklearn fallback (notebook) and depth + rPPG (production)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "scikit-image>=0.22",
+  "scipy",
+  "Pillow>=10",
+  "matplotlib",
+  "seaborn",
+  "joblib",
+  "pyarrow",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
